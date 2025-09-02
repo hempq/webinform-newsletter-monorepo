@@ -7,7 +7,7 @@ const Counter = forwardRef((props, ref) => {
   useImperativeHandle(ref, () => ({ reload: load }));
   useEffect(()=>{ load(); const t = setInterval(load, 5000); return ()=>clearInterval(t); },[]);
   return (
-    <section style={{maxWidth:720, margin:'1rem auto'}}>
+    <section className="stats">
       <h2>Feliratkozók</h2>
       <div>Szám: {stats.count}</div>
       <div>Legutóbbi: {stats.last ? `${stats.last.name} <${stats.last.email}>` : '–'}</div>
