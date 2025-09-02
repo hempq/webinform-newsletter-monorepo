@@ -1,0 +1,56 @@
+version: '3.8'
+services:
+  mysql:
+    image: mysql:8
+    container_name: newsletter-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: secret
+      MYSQL_DATABASE: newsletter
+      MYSQL_USER: newsletter
+      MYSQL_PASSWORD: secret
+    volumes:
+      - mysql-data:/var/lib/mysql
+      - ./backend-php/db:/docker-entrypoint-initdb.d:ro
+    ports:
+      - "3306:3306"
+    healthcheck:
+      test: [ "CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -p$${MYSQL_ROOT_PASSWORD} --silent" ]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 10s
+
+  php-fpm:
+    build: ./backend-php
+    container_name: newsletter-php
+    volumes:
+      - ./backend-php:/var/www/html
+      - vendor:/var/www/html/vendor
+    depends_on:
+      - mysql
+    expose:
+      - "9000"
+    command: sh -lc "composer install --no-dev --optimize-autoloader && php-fpm"
+
+  react-frontend:
+    build: react-app
+    container_name: newsletter-react
+    expose:
+      - "80"
+
+  nginx-proxy:
+    image: nginx:alpine
+    container_name: newsletter-nginx
+    ports:
+      - "80:80"
+      - "8000:80"
+    volumes:
+      - ./nginx/conf.d:/etc/nginx/conf.d:ro
+      - ./backend-php:/var/www/html
+    depends_on:
+      - php-fpm
+      - react-frontend
+
+volumes:
+  mysql-data:
+  vendor:

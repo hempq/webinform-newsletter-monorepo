@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Hírlevél feliratkozás</title>
+  <link rel="stylesheet" href="/css/style.css"/>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+  <main class="container">
+    <h1>Hírlevél</h1>
+    <form id="subscribe-form">
+      <label>Név
+        <input name="name" maxlength="40" required>
+        <small class="error" data-err="name"></small>
+      </label>
+      <label>Email
+        <input name="email" type="email" required>
+        <small class="error" data-err="email"></small>
+      </label>
+      <button type="submit">Feliratkozom</button>
+      <p id="feedback"></p>
+    </form>
+
+    <section class="stats">
+      <h2>Feliratkozók</h2>
+      <div>Szám: <span id="count">–</span></div>
+      <div>Legutóbbi: <span id="lastName">–</span> &lt;<span id="lastEmail">–</span>&gt;</div>
+    </section>
+  </main>
+
+  <script>window.APP_BASE='{{ baseUrl }}';</script>
+  <script src="/js/app.js"></script>
+</body>
+</html>

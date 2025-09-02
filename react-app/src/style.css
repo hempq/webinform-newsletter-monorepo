@@ -1,0 +1,6 @@
+body { font-family: system-ui, sans-serif; margin: 2rem; }
+.container { max-width: 720px; margin: 0 auto; }
+label { display: block; margin: 0.5rem 0; }
+input { width: 100%; padding: 0.5rem; }
+button { padding: 0.6rem 1rem; }
+.error { color: #b30000; display:block; min-height: 1.2em; }
