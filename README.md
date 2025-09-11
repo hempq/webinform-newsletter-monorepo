@@ -1,8 +1,8 @@
 # Newsletter Monorepo (demo)
 
 Ez a váz egy közös PHP REST API köré épített demonstráció, mely tartalmaz:
-- [backend-php](http://185-220-204-194.cloud-xip.com/): Vanilla PHP + Twig + jQuery frontend (AJAX) + MySQL 
-- [react-app](http://185-220-204-194.cloud-xip.com/react/): React (hooks) single-page app, mock adatkezeléssel, teszt 
+- backend-php: Vanilla PHP + Twig + jQuery frontend (AJAX) + MySQL 
+- react-app: React (hooks) single-page app, mock adatkezeléssel, teszt 
 - flutter_app: Flutter mobil app (Provider), mock adatkezeléssel, teszt
 
 ## Indítás (rövid útmutató)
